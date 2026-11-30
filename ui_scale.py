@@ -2,7 +2,7 @@ import platform
 from guizero import Picture
 
 IS_LINUX = platform.system() == "Linux"
-SCALE = 1 if IS_LINUX else 0.6
+SCALE = 1 if IS_LINUX else 1
 
 def s(val):
     """Scale any integer dimension, padding, or font size."""

@@ -3,12 +3,14 @@ import json
 import os
 from pathlib import Path
 
-from guizero import Combo, Text
+from guizero import Combo, Text, Box
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 config = configparser.ConfigParser()
 config.read(BASE_DIR / "config.ini")
+
+
 
 WIDTH="fill"
 HEIGHT="fill"
@@ -23,6 +25,13 @@ def select_pinned_app(number, app_name, update_pinned_apps):
 
 
 def build(parent, **kwargs):
+    sidebar = Box(parent, width=parent.tk.winfo_width() // 3, height="fill", align='left', border=True)
+    options = Box(parent, height='fill', align='right', width='fill')
+    build_fav_apps(options, kwargs)
+
+
+
+def build_fav_apps(parent, kwargs):
     update_pinned_apps = kwargs["update_pinned_apps"]
     options = []
     app_pairs = {}

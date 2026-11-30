@@ -3,7 +3,8 @@ import importlib
 import json
 import os
 from pathlib import Path
-from guizero import App, Box, Text, PushButton
+from guizero import App, Box, Text
+from icon_button import IconButton
 import datetime
 import platform
 from onscreen_keyboard import OnScreenKeyboard
@@ -28,7 +29,6 @@ root.tk.focus_force()
 root.tk.option_add("*Button.borderWidth", 0)
 root.tk.option_add("*Button.highlightThickness", 0)
 root.tk.option_add("*Button.relief", "flat")
-#root.tk.option_add("*Button.compound", "top")
 
 def get_app_info(name):
     app_path = os.path.join("apps", name)
@@ -84,40 +84,52 @@ line = Box(root, height=2, width="fill", align="bottom")
 line.bg = "black"
 
 
-home_button = PushButton(
+ICON_SIZE = (48, 48)  # icon size in the bottom bar; tweak to taste
+
+home_button = IconButton(
     bottom_bar,
+    icon_size=ICON_SIZE,
+    pady=2,
     text="Home",
     grid=[0, 0],
     image=get_app_icon("home"),
     command=lambda: load_app("home"),
 )
 
-pinned_button_1 = PushButton(
+pinned_button_1 = IconButton(
     bottom_bar,
+    icon_size=ICON_SIZE,
+    pady=2,
     text=get_app_info(pinned_app_1)["name"],
     grid=[1, 0],
     image=get_app_icon(pinned_app_1),
     command=lambda: load_app(pinned_app_1),
 )
 
-pinned_button_2 = PushButton(
+pinned_button_2 = IconButton(
     bottom_bar,
+    icon_size=ICON_SIZE,
+    pady=2,
     text=get_app_info(pinned_app_2)["name"],
     grid=[2, 0],
     image=get_app_icon(pinned_app_2),
     command=lambda: load_app(pinned_app_2),
 )
 
-pinned_button_3 = PushButton(
+pinned_button_3 = IconButton(
     bottom_bar,
+    icon_size=ICON_SIZE,
+    pady=2,
     text=get_app_info(pinned_app_3)["name"],
     grid=[3, 0],
     image=get_app_icon(pinned_app_3),
     command=lambda: load_app(pinned_app_3),
 )
 
-apps_button = PushButton(
+apps_button = IconButton(
     bottom_bar,
+    icon_size=ICON_SIZE,
+    pady=2,
     text="Apps",
     grid=[4, 0],
     image=get_app_icon("all_apps"),
@@ -139,6 +151,9 @@ buttons = [
 ]
 for btn in buttons:
     btn.tk.grid(sticky="nsew")
+    btn.text_size = 16
+    print(btn.tk.cget("font"))
+
     #btn.bg = bottom_bar.bg
     #btn.tk.config(
     #    bd=0,
@@ -264,7 +279,7 @@ if platform.system() == "Linux":
         try:
             if refresh > 0:
                 update_display()
-                refresh -= 1
+                refresh =- 1
             else:
                 update_display(partial=True)
                 refresh = 60
