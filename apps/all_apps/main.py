@@ -3,9 +3,12 @@ import json
 import os
 import math
 
+from icon_button import IconButton
+
 def build(parent, **kwargs):
 
     load_app = kwargs["load_app"]
+    get_app_icon = kwargs['get_app_icon']
 
     title = Text(
         parent,
@@ -51,10 +54,11 @@ def build(parent, **kwargs):
 
         print(f"App: {app_name} is being positioned at {grid_pos} and its index is {index}")
 
-        button = PushButton(
+        button = IconButton(
             apps_grid,
             grid = grid_pos,
             text=app_name,
+            image=get_app_icon(app_folder),
             command=lambda name=app_folder: load_app(name)
         )
         button.text_size = 32
