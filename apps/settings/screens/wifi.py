@@ -13,11 +13,14 @@ def build_wifi(parent, kwargs):
 
     wifi = dc.wifi.current()
 
-    enabled = Text(current, text=f"{f'Conncted to {wifi['ssid']}' if wifi['enabled'] else 'Wifi Not Connected or Unavailable'}", size=32, grid=[0,0], align='left')
-    security = Text(current, text=f"{f'Security: {wifi['security']}' if wifi['enabled'] else 'Wifi Not Connected or Unavailable'}", size=32, grid=[0,1], align='left')
-    strength = Text(current, text=f"{f'Signal: {wifi['signal']}' if wifi['enabled'] else 'Wifi Not Connected or Unavailable'}", size=32, grid=[0,2], align='left')
+    if wifi['enabled']:
 
-    disconnect = PushButton(current, text="Disconnect", grid=[1,0,1,3], command=lambda: disconnect_wifi(), align='right')
+        enabled = Text(current, text=wifi['ssid'], size=32, grid=[0,0], align='left')
+        security = Text(current, text=wifi['security'] + " - " + wifi['signal'], size=32, grid=[0,1], align='left')
+
+        disconnect = PushButton(current, text="Disconnect", grid=[2,0,1,2], command=lambda: disconnect_wifi())
+    else:
+        text = Text(current, text='Wifi not connected or unavailable', size=32)
 
     networks = []
 
