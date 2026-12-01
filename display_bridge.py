@@ -60,7 +60,7 @@ def update_display(partial=True):
 
     if partial:
     # Update only the changed pixels.
-        display.draw_partial(DisplayModes.DU)
+        display.draw_partial(DisplayModes.GL16)
 
     else:
         display.draw_full(2)
