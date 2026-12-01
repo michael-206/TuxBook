@@ -4,6 +4,28 @@ from PIL import Image
 
 from fb_grab import XvfbFramebuffer
 
+# display_bridge.py
+import threading, time
+_dirty = threading.Event()
+_mode = [None]
+
+def request_update(mode=None):
+    _mode[0] = mode
+    _dirty.set()
+
+def _worker():
+    n = 0
+    while True:
+        _dirty.wait(timeout=0.5)       # timeout also catches clock/async changes
+        _dirty.clear()
+        time.sleep(0.05)               # coalesce bursts into one refresh
+        if update_display(mode=_mode[0] or DisplayModes.DU):  # make it return True when it pushed
+            n += 1
+        if n >= 40:
+            update_display(partial=False); n = 0
+
+threading.Thread(target=_worker, daemon=True).start()
+
 WIDTH = 1072
 HEIGHT = 1448
 

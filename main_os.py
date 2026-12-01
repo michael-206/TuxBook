@@ -260,7 +260,7 @@ def get_time():
 
 # Import the display bridge after the GUI is created.
 if platform.system() == "Linux":
-    from display_bridge import update_display
+    from display_bridge import update_display, request_update
 
     refresh = 60
 
@@ -281,7 +281,7 @@ if platform.system() == "Linux":
     start_touch_reader()
 
     print("GUI DISPLAY:", os.environ.get("DISPLAY"), flush=True)
-    root.repeat(100, refresh_eink)
+    root.tk.bind_all("<ButtonRelease-1>", lambda e: request_update())
 else:
     from ui_scale import SCALE, s, apply_scale
     apply_scale(root)

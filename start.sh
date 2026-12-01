@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 
 source ./venv/bin/activate
 
-git pull
+timeout 10 git pull || true
 
 export DISPLAY_BACKEND="${DISPLAY_BACKEND:-hardware}"
 
