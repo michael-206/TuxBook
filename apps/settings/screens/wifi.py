@@ -33,9 +33,9 @@ def build_wifi(parent, kwargs):
     for i, network in enumerate(dc.wifi.scan()[:5]):
         entry = {}
         entry['parent'] = Box(other_networks, width='fill', layout='grid')
-        entry['name'] = Text(other_networks, text=network['ssid'], size=32, grid=[0,0], align='left')
-        entry['other'] = Text(other_networks, text=f"{network['security']} -{network['signal']} dBm", size=24, grid=[0,1], align='left', color=(100,100,100))
-        entry['btn'] = PushButton(other_networks, text="Connect", grid=[2,0,1,2], command=lambda net=network: connect(net), align='right', padx=20, pady=20)
+        entry['name'] = Text(entry['parent'], text=network['ssid'], size=32, grid=[0,0], align='left')
+        entry['other'] = Text(entry['parent'], text=f"{network['security']} -{network['signal']} dBm", size=24, grid=[0,1], align='left', color=(100,100,100))
+        entry['btn'] = PushButton(entry['parent'], text="Connect", grid=[2,0,1,2], command=lambda net=network: connect(net), align='right', padx=20, pady=20)
         entry['btn'].text_color = "white"
         entry['btn'].bg = "black"
         entry['btn'].text_size = 32
@@ -44,4 +44,4 @@ def build_wifi(parent, kwargs):
         
     current.tk.pack_configure(padx=10, pady=10)
     other_networks.tk.pack_configure(padx=10, pady=10)
-    disconnect.tk.grid(sticky='e')
+    current.tk.columnconfigure(1, weight=1)
