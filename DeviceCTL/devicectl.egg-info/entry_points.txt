@@ -1,0 +1,2 @@
+[console_scripts]
+devicectl = devicectl.cli:main
