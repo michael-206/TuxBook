@@ -6,6 +6,8 @@ cd "$(dirname "$0")"
 
 source ./venv/bin/activate
 
+git pull
+
 export DISPLAY_BACKEND="${DISPLAY_BACKEND:-hardware}"
 
 # Replace this with your actual AR1100 event device.
