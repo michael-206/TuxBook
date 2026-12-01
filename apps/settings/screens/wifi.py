@@ -15,10 +15,12 @@ def build_wifi(parent, kwargs):
 
     if wifi['enabled']:
 
-        enabled = Text(current, text=wifi['ssid'], size=32, grid=[0,0], align='left')
-        security = Text(current, text=wifi['security'] + " - " + wifi['signal'], size=24, grid=[0,1], align='left', color=(100,100,100))
+        ssid = Text(current, text=wifi['ssid'], size=32, grid=[0,0], align='left')
+        security = Text(current, text=str(wifi['security']) + " - " + str(wifi['signal']), size=24, grid=[0,1], align='left', color=(100,100,100))
 
-        disconnect = PushButton(current, text="Disconnect", grid=[2,0,1,2], command=lambda: disconnect_wifi())
+        disconnect = PushButton(current, text="Disconnect", grid=[2,0,1,2], command=lambda: disconnect_wifi(), align='right', padx=20, pady=20)
+        disconnect.text_color = "white"
+        disconnect.bg = "black"
     else:
         text = Text(current, text='Wifi not connected or unavailable', size=32)
 
@@ -30,10 +32,11 @@ def build_wifi(parent, kwargs):
     for i, network in enumerate(dc.wifi.scan()[:5]):
         entry = {}
         entry['parent'] = Box(other_networks, width='fill')
-        entry['border'] = Box(other_networks, width='fill', height='2')  # fixed parent
-        entry['border'].bg = "black"
-        entry['name'] = Text(entry['parent'], text=network['ssid'], size=32, align='left')
-        entry['btn'] = PushButton(entry['parent'], text="Connect", align='right', command=lambda network=network: connect(network))
+        entry['name'] = Text(current, text=network['ssid'], size=32, grid=[0,0], align='left')
+        entry['other'] = Text(current, text=wifi['security'] + " - " + wifi['signal'], size=24, grid=[0,1], align='left', color=(100,100,100))
+        entry['btn'] = PushButton(current, text="Connect", grid=[2,0,1,2], command=lambda net=network: connect(net), align='right', padx=20, pady=20)
+        entry['btn'].text_color = "white"
+        entry['btn'].bg = "black"
 
         networks.append(entry)
         
