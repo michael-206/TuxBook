@@ -16,7 +16,7 @@ def build_wifi(parent, kwargs):
     if wifi['enabled']:
 
         enabled = Text(current, text=wifi['ssid'], size=32, grid=[0,0], align='left')
-        security = Text(current, text=wifi['security'] + " - " + wifi['signal'], size=32, grid=[0,1], align='left')
+        security = Text(current, text=wifi['security'] + " - " + wifi['signal'], size=24, grid=[0,1], align='left', color=(100,100,100))
 
         disconnect = PushButton(current, text="Disconnect", grid=[2,0,1,2], command=lambda: disconnect_wifi())
     else:
