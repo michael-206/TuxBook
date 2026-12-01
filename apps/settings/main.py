@@ -34,10 +34,12 @@ def load_setting_screen(name, parent, kwargs):
     SCREENS[name](parent, kwargs)
 
 def build(parent, **kwargs):
-    sidebar = Box(parent, width=parent.tk.winfo_width() // 3, height="fill", align='left', border=True)
+    sidebar = Box(parent, width=parent.tk.winfo_width() // 3, height="fill", align='left')
+    bottom_border = Box(parent, width=2, height='fill', align="left")
+    bottom_border.bg = "black"
 
     options = Box(parent, height='fill', align='right', width='fill')
-    pinned_apps.build_pinned_apps(options, kwargs)
+    wifi.build_wifi(options, kwargs)
 
     for i, option in enumerate(settings_options):
         i = IconButton(
