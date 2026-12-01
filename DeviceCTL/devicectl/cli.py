@@ -84,6 +84,8 @@ def build_parser():
     w.add_argument("action", choices=["status", "on", "off", "scan", "connect", "disconnect"])
     w.add_argument("ssid", nargs="?")
     w.add_argument("-p", "--password")
+    w.add_argument("--all", action="store_true", help="scan: every access point + hidden, not one row per SSID")
+    w.add_argument("--no-rescan", action="store_true", help="scan: just read the cached list")
 
     b = sub.add_parser("bluetooth", aliases=["bt"])
     b.add_argument("action", choices=["status", "on", "off", "devices", "connect", "disconnect"])
@@ -108,11 +110,16 @@ def main(argv=None):
         elif a.action in ("on", "off"):
             return _report(f"wifi {a.action}", wifi.set_enabled(a.action == "on"))
         elif a.action == "scan":
-            nets = wifi.scan()
+            nets = wifi.scan(rescan=not a.no_rescan, unique=not a.all, include_hidden=a.all)
             if not nets:
                 print("no networks found (is wifi on / is your OS backend installed?)")
             for n in nets:
-                print(f"{n.get('signal') if n.get('signal') is not None else '?':>4}  {n['ssid']:32} {n.get('security')}")
+                sig = n.get("signal")
+                sig = "?" if sig is None else sig
+                extra = f" x{n['ap_count']}" if n.get("ap_count", 1) > 1 else ""
+                mark = "*" if n.get("in_use") else " "
+                print(f"{mark} {sig:>4}  {(n['ssid'] or '<hidden>'):32} ch {str(n.get('channel', '?')):>4}  "
+                      f"{n.get('security')}{extra}")
         elif a.action == "connect":
             if not a.ssid:
                 ap.error("connect needs an SSID")
