@@ -83,7 +83,6 @@ bottom_bar = Box(root, align="bottom", layout="grid", width="fill", height=120)
 line = Box(root, height=2, width="fill", align="bottom")
 line.bg = "black"
 
-BOTTOM_BUTTON_SIZE = 6
 ICON_SIZE = (64, 64)  # icon size in the bottom bar; tweak to taste
 
 home_button = IconButton(
@@ -95,7 +94,7 @@ home_button = IconButton(
     image=get_app_icon("home"),
     command=lambda: load_app("home"),
 )
-home_button.text_size = BOTTOM_BUTTON_SIZE
+
 pinned_button_1 = IconButton(
     bottom_bar,
     icon_size=ICON_SIZE,
@@ -105,7 +104,7 @@ pinned_button_1 = IconButton(
     image=get_app_icon(pinned_app_1),
     command=lambda: load_app(pinned_app_1),
 )
-pinned_button_1.text_size = BOTTOM_BUTTON_SIZE
+
 pinned_button_2 = IconButton(
     bottom_bar,
     icon_size=ICON_SIZE,
@@ -115,7 +114,7 @@ pinned_button_2 = IconButton(
     image=get_app_icon(pinned_app_2),
     command=lambda: load_app(pinned_app_2),
 )
-pinned_button_2.text_size = BOTTOM_BUTTON_SIZE
+
 pinned_button_3 = IconButton(
     bottom_bar,
     icon_size=ICON_SIZE,
@@ -125,7 +124,7 @@ pinned_button_3 = IconButton(
     image=get_app_icon(pinned_app_3),
     command=lambda: load_app(pinned_app_3),
 )
-pinned_button_3.text_size = BOTTOM_BUTTON_SIZE
+
 apps_button = IconButton(
     bottom_bar,
     icon_size=ICON_SIZE,
@@ -135,7 +134,7 @@ apps_button = IconButton(
     image=get_app_icon("all_apps"),
     command=lambda: load_app("all_apps"),
 )
-apps_button.text_size = BOTTOM_BUTTON_SIZE
+
 # Configure the 5 grid columns to expand equally across the full width
 for i in range(5):
     bottom_bar.tk.grid_columnconfigure(i, weight=1, uniform="buttons")
@@ -148,19 +147,7 @@ buttons = [
     pinned_button_2,
     pinned_button_3,
     apps_button,
-]
-for btn in buttons:
-    btn.tk.grid(sticky="nsew")
-    #btn.text_size = 8
-    print(btn.tk.cget("font"))
-
-    #btn.bg = bottom_bar.bg
-    #btn.tk.config(
-    #    bd=0,
-    #    highlightthickness=0,
-    #    relief="flat",
-    #)
-
+    ]
 
 def wrap_button_text(event):
     wraplength = max(1, event.width // len(buttons) - 16)
@@ -172,8 +159,9 @@ def wrap_button_text(event):
 bottom_bar.tk.bind("<Configure>", wrap_button_text)
 
 for btn in buttons:
+    btn.tk.grid(sticky="nsew")
     btn.tk.configure(
-        font=("Arial", 32),
+        font=("Arial", 20),
         foreground="#000000",
         background="#ffffff",
         activeforeground="#000000",
