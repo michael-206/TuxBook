@@ -264,14 +264,14 @@ class TouchCalibration:
         # DIAGNOSTICS
         # ----------------------------------------------------
 
-        print(
+        '''print(
             f"[MAP] SWAP_XY={SWAP_XY} "
             f"raw=({raw_x},{raw_y}) "
             f"mapped=({mapped_x},{mapped_y}) "
             f"normalized=({x:.3f},{y:.3f}) "
             f"screen=({screen_x},{screen_y})",
             flush=True
-        )
+        )'''
 
         return screen_x, screen_y
 
@@ -408,7 +408,7 @@ class TouchReader:
 
             if self.mouse_down:
 
-                print("[TOUCH] RELEASE", flush=True)
+                #print("[TOUCH] RELEASE", flush=True)
 
                 self.mouse.release()
                 self.mouse_down = False
@@ -424,12 +424,12 @@ class TouchReader:
         # NEW TOUCH
         if not self.mouse_down:
 
-            print(
+            '''print(
                 f"[TOUCH] DOWN "
                 f"raw=({self.raw_x},{self.raw_y}) "
                 f"inside_active_area={inside}",
                 flush=True
-            )
+            )'''
 
             if not inside:
                 return
@@ -455,11 +455,11 @@ class TouchReader:
             self.mouse.height
         )
 
-        print(
+        '''print(
             f"[TOUCH] MOVE raw=({self.raw_x},{self.raw_y}) "
             f"screen=({screen_x},{screen_y})",
             flush=True
-        )
+        )'''
 
         self.mouse.move(screen_x, screen_y)
 
