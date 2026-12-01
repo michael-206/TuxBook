@@ -2,7 +2,7 @@ from guizero import Text, Box, PushButton, TitleBox
 import devicectl as dc
 
 def connect(network):
-    print(f'connecting to: {network['ssid']}', flush=True)
+    print(f'Conneting to: {network['ssid']}', flush=True)
 
 def disconnect_wifi():
     print("Disconnecting...", flush=True)
@@ -18,7 +18,7 @@ def build_wifi(parent, kwargs):
         ssid = Text(current, text=wifi['ssid'], size=32, grid=[0,0], align='left')
         security = Text(current, text=str(wifi['security']) + " - " + str(wifi['signal']), size=24, grid=[0,1], align='left', color=(100,100,100), width=16)
 
-        disconnect = PushButton(current, text="Disconnect", grid=[2,0,1,2], command=lambda: disconnect_wifi(), align='right', padx=30, pady=40)
+        disconnect = PushButton(current, text="Disconnect", grid=[2,0,1,2], command=lambda: disconnect_wifi(), align='right', padx=20, pady=20)
         disconnect.text_color = "white"
         disconnect.bg = "black"
         disconnect.text_size = 32
@@ -35,7 +35,7 @@ def build_wifi(parent, kwargs):
         entry['parent'] = Box(other_networks, width='fill', layout='grid')
         entry['name'] = Text(entry['parent'], text=network['ssid'], size=32, grid=[0,0], align='left', width=16)
         entry['other'] = Text(entry['parent'], text=f"{network['security']} -{network['signal']} dBm", size=24, grid=[0,1], align='left', color=(100,100,100))
-        #entry['btn'] = PushButton(entry['parent'], text="Connect", grid=[2,0,1,2], command=lambda net=network: connect(net), align='right', padx=20, pady=20)
+        entry['btn'] = PushButton(entry['parent'], text="Connect", grid=[2,0,1,2], command=lambda net=network: connect(net), align='right', padx=20, pady=20)
         entry['btn'].text_color = "white"
         entry['btn'].bg = "black"
         entry['btn'].text_size = 32
