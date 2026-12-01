@@ -5,7 +5,7 @@ def connect(network):
     pass
 
 def disconnect_wifi():
-    print("Disconnecting...")
+    print("Disconnecting...", flush=True)
 
 def build_wifi(parent, kwargs):
     current = TitleBox(parent, text="Current Wifi", width='fill', layout="grid")
