@@ -39,10 +39,9 @@ def build_wifi(parent, kwargs):
         entry['btn'].text_color = "white"
         entry['btn'].bg = "black"
         entry['btn'].text_size = 32
-
+        entry['parent'].tk.columnconfigure(1, weight=1)
         networks.append(entry)
         
     current.tk.pack_configure(padx=10, pady=10)
     other_networks.tk.pack_configure(padx=10, pady=10)
-    other_networks.tk.columnconfigure(1, weight=1)
     current.tk.columnconfigure(1, weight=1)
