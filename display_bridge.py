@@ -73,6 +73,6 @@ def update_display(partial=True, mode=None, exact=False):
     display.frame_buf.paste(region, (x0, y0))
 
     if partial:
-        display.draw_partial(mode if mode is not None else DisplayModes.DU)
+        display.draw_partial(mode if mode is not None else DisplayModes.GC16)
     else:
         display.draw_full(DisplayModes.GC16)
