@@ -10,12 +10,6 @@ def build(parent, **kwargs):
     load_app = kwargs["load_app"]
     get_app_icon = kwargs['get_app_icon']
 
-    title = Text(
-        parent,
-        text="All Apps",
-        size=48
-    )
-
 
     apps_directory = "apps"
 
@@ -50,7 +44,7 @@ def build(parent, **kwargs):
 
         app_name = info["name"]
 
-        grid_pos = [index % 3, index // 3]
+        grid_pos = [index % 4, index // 4]
 
         print(f"App: {app_name} is being positioned at {grid_pos} and its index is {index}")
 
@@ -69,9 +63,9 @@ def build(parent, **kwargs):
     for btn in buttons:
         btn.tk.grid_configure(sticky="nsew", padx=10, pady=10)
 
-    for col in range(3):
+    for col in range(4):
         apps_grid.tk.grid_columnconfigure(col, weight=1, uniform="col_group")
 
-    total_rows = math.ceil(index / 3)
+    total_rows = math.ceil(index / 4)
     for row in range(total_rows):
         apps_grid.tk.grid_rowconfigure(row, weight=1, uniform="row_group")

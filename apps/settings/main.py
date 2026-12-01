@@ -39,11 +39,11 @@ def build(parent, **kwargs):
     options = Box(parent, height='fill', align='right', width='fill')
     pinned_apps.build_pinned_apps(options, kwargs)
 
-    for option in settings_options:
-        IconButton(
+    for i, option in enumerate(settings_options):
+        i = IconButton(
             sidebar,
             width='fill',
             text=option,
             command=lambda opt=option: load_setting_screen(opt, options, kwargs),  # opt=option freezes the value
         )
-
+        i.text_size = 32

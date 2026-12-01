@@ -4,8 +4,8 @@ from pathlib import Path
 import configparser
 import json
 
-WIDTH="32"
-HEIGHT="1"
+WIDTH="24"
+HEIGHT="3"
 TEXT_SIZE=32
 
 BASE_DIR = Path(__file__).resolve().parents[3]
