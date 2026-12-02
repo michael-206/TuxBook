@@ -41,6 +41,7 @@ def build(parent, **kwargs):
         for x, button in enumerate(row):
             print(button)
             btn = PushButton(button_box, text=str(button), grid=[x,y], command=lambda value=button : add(str(value), update, answerfield), width='fill', height='3')
+            btn.text_size = 32
             buttons.append(btn)
             btn = None
 

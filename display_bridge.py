@@ -76,7 +76,8 @@ def update_display(partial=True, mode=None, exact=False):
     display.frame_buf.paste(region, (x0, y0))
 
     if partial:
-        display.draw_partial(mode if mode is not None else DisplayModes.GC16)
+        display.draw_partial(mode if mode is not None else DisplayModes.DU)
+        #display.draw_partial(DisplayModes.DU)
     else:
         display.draw_full(DisplayModes.GC16)
 
@@ -93,7 +94,7 @@ def _worker():
         _dirty.wait(timeout=0.5)       # timeout also catches clock/async changes
         _dirty.clear()
         time.sleep(0.05)               # coalesce bursts into one refresh
-        if update_display(mode=_mode[0] or DisplayModes.GL16):  # make it return True when it pushed
+        if update_display(mode=_mode[0] or DisplayModes.DU):  # make it return True when it pushed
             n += 1
         if n >= 40:
             update_display(partial=False); n = 0

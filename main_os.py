@@ -242,7 +242,7 @@ def load_screen(app_name, screen_name, data=None):
         update_pinned_apps=update_pinned_apps,
         get_app_icon=get_app_icon,
         get_app_info=get_app_info,
-        update=request_update(),
+        update=request_update,
         data=data,
     )
 
