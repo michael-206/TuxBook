@@ -1,4 +1,4 @@
-from guizero import Text, TextBox
+from guizero import Text
 
 
 def build(parent, **kwargs):
@@ -11,6 +11,3 @@ def build(parent, **kwargs):
     message = Text(
         parent, text="This is the Home screen app.", size=32
     )
-
-    box = TextBox(parent, width=128)
-    box.text_size = 48

@@ -3,7 +3,7 @@ import importlib
 import json
 import os
 from pathlib import Path
-from guizero import App, Box, Text
+from guizero import App, Box, Text, PushButton
 from icon_button import IconButton
 import datetime
 import platform
@@ -60,19 +60,18 @@ header = Box(root, align="top", width="fill", height=80)
 
 header_text = Text(header, align="left", text="00:00", size=48)
 
-search_icon = Text(header, align="right", text="🔎", size=48)
-sync_icon = Text(header, align="right", text="🔄️", size=48)
-wifi_icon = Text(header, align="right", text="🛜", size=48)
-bell_icon = Text(header, align="right", text="🔔", size=48)
-brightness_icon = Text(header, align="right", text="🔆", size=48)
-keyboard_icon = Text(header, align="right", text="⌨", size=48)
-keyboard_icon.tk.bind("<Button-1>", lambda event: keyboard.toggle())
+search_icon = PushButton(header, align="right", image='apps/search/search.png', command=lambda: load_app('search'))
+sync_icon = PushButton(header, align="right", image='apps/sync/sync.png', command=lambda: load_app('sync'))
+wifi_icon = PushButton(header, align="right", image='wi-fi.png', command=lambda: load_app('settings', data='wifi'))
+bell_icon = PushButton(header, align="right", image='bell.png')
+keyboard_icon = PushButton(header, align="right", image='keyboard.png', height=64, width=86, command=lambda: keyboard.toggle())
 
-header_stuff = [header_text, search_icon, sync_icon, wifi_icon, bell_icon, brightness_icon, keyboard_icon]
+header_stuff = [header_text, search_icon, sync_icon, wifi_icon, bell_icon, keyboard_icon]
 
 for item in header_stuff:
     item.tk.pack_configure(padx=10, ipady=10)
-
+    print(item)
+    print(type(item))
 # --------------------------------------------------
 # Bottom navigation
 # --------------------------------------------------
