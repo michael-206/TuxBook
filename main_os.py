@@ -242,6 +242,7 @@ def load_screen(app_name, screen_name, data=None):
         update_pinned_apps=update_pinned_apps,
         get_app_icon=get_app_icon,
         get_app_info=get_app_info,
+        update=request_update(),
         data=data,
     )
 
@@ -249,8 +250,6 @@ def load_screen(app_name, screen_name, data=None):
 # --------------------------------------------------
 # Start OS
 # --------------------------------------------------
-
-load_app("home")
 
 
 def get_time():
@@ -284,8 +283,12 @@ if platform.system() == "Linux":
 else:
     from ui_scale import SCALE, s, apply_scale
     apply_scale(root)
+    def request_update(**kwargs):
+        pass
 
 header_text.repeat(1000, get_time)
+
+load_app("home")
 
 root.display()
 
