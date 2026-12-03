@@ -168,6 +168,8 @@ def update(kind="partial", mode=DEFAULT_MODE, block=False, exact=False):
     mode = _resolve_mode(mode)
     done = threading.Event() if block else None
 
+    print('refreshing')
+
     with _lock:
         if _pending is None:
             _pending = {"full": full, "mode": mode, "exact": exact, "waiters": []}

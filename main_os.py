@@ -257,8 +257,11 @@ def load_screen(app_name, screen_name, data=None):
 
 
 def get_time():
-    header_text.value = datetime.datetime.now().strftime("%H:%M")
-    update()
+    if header_text.value != datetime.datetime.now().strftime("%H:%M"):
+        header_text.value = datetime.datetime.now().strftime("%H:%M")
+        update()
+    else:
+        pass
 
 
 # Import the display bridge after the GUI is created.
@@ -276,10 +279,10 @@ else:
     apply_scale(root)
 
     def update(*args, **kwargs):
-        pass
+        print('refreshing')
 
     def request_update(**kwargs):
-        pass
+        print('refreshing')
 
 header_text.repeat(1000, get_time)
 
