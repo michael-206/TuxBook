@@ -4,7 +4,7 @@ set -e
 
 cd "$(dirname "$0")"
 
-source ./venv/bin/activate
+#source ./venv/bin/activate
 
 timeout 10 git pull || true
 
@@ -16,5 +16,5 @@ export TOUCH_DEVICE="${TOUCH_DEVICE:-/dev/input/event2}"
 mkdir -p /dev/shm/tuxfb
 exec xvfb-run -a \
     -s "-screen 0 1072x1448x24 -fbdir /dev/shm/tuxfb" \
-    python3 main_os.py
+    /home/raspberry/TuxBook/venv/bin/python3 main_os.py
 
