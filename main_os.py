@@ -258,6 +258,7 @@ def load_screen(app_name, screen_name, data=None):
 
 def get_time():
     header_text.value = datetime.datetime.now().strftime("%H:%M")
+    update()
 
 
 # Import the display bridge after the GUI is created.
