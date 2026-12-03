@@ -24,6 +24,7 @@ pinned_app_3 = config["PINNED_APPS"]["app3"]
 
 root = App(title="Linux Ereader OS", width=1072, height=1448, bg="#ffffff")
 # Force app window to take focus on startup and keep it
+root.full_screen = True
 root.tk.focus_force()
 
 root.tk.option_add("*Button.borderWidth", 0)
@@ -211,6 +212,9 @@ keyboard = OnScreenKeyboard(root.tk, nav_height=120)
 
 def load_app(app_name, data=None):
 
+    if platform.system() == "Linux":
+        root.tk.after_idle(lambda: update("full", "GC16"))
+
     print("app loading in progress")
 
     app_path = os.path.join("apps", app_name)
@@ -242,7 +246,7 @@ def load_screen(app_name, screen_name, data=None):
         update_pinned_apps=update_pinned_apps,
         get_app_icon=get_app_icon,
         get_app_info=get_app_info,
-        update=request_update,
+        update=update,
         data=data,
     )
 
@@ -258,31 +262,21 @@ def get_time():
 
 # Import the display bridge after the GUI is created.
 if platform.system() == "Linux":
-    from display_bridge import update_display, request_update
-
-    refresh = 60
-
-    def refresh_eink():
-        global refresh
-        try:
-            if refresh > 0:
-                update_display()
-                refresh -= 1
-            else:
-                update_display(partial=True)
-                refresh = 60
-        except Exception as exc:
-            print(f"Display update failed: {exc}")
-
+    from display_bridge import update, request_update  # request_update: old name, in case other code calls it
     from touch_bridge import start_touch_reader
 
     start_touch_reader()
-
     print("GUI DISPLAY:", os.environ.get("DISPLAY"), flush=True)
-    root.tk.bind_all("<ButtonRelease-1>", lambda e: request_update())
+
+    # after_idle: let Tk finish redrawing before the frame gets grabbed
+    root.tk.bind_all("<ButtonRelease-1>", lambda e: root.tk.after_idle(update))
 else:
     from ui_scale import SCALE, s, apply_scale
     apply_scale(root)
+
+    def update(*args, **kwargs):
+        pass
+
     def request_update(**kwargs):
         pass
 
@@ -291,4 +285,3 @@ header_text.repeat(1000, get_time)
 load_app("home")
 
 root.display()
-
