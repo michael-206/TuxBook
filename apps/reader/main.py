@@ -1,21 +1,19 @@
 from guizero import Box, Text
-from tinydb import TinyDB
+from peewee import *
+from ...database import Book, Chapter, db
 
 
 def build(parent, **kwargs):
     navigate = kwargs["navigate"]
 
-    Text(parent, text="EPUB Reader", size=18)
+    books = Book.select()
 
-    db = TinyDB("db.json")
-    books = db.table("Books")
-
-    for book in books.all():
+    for book in books:
         book_frame = Box(parent, width="fill", border=True, align="top", height=200)
 
         title = Text(
             book_frame,
-            text=book["title"],
+            text=book.title,
             size=48,
             align="left",
             width="fill",
@@ -23,14 +21,14 @@ def build(parent, **kwargs):
 
         finished = Text(
             book_frame,
-            text="Finished" if book["finished"] else "Unfinished",
+            text="Finished" if book.finished else "Unfinished",
             size=24,
             align="right",
         )
 
         author = Text(
             book_frame,
-            text=book["author"],
+            text=book.author,
             size=32,
             align="left",
             width="fill",
@@ -38,15 +36,15 @@ def build(parent, **kwargs):
 
         size_text = Text(
             book_frame,
-            text=book["size"],
+            text=f'{book.size} MB',
             size=24,
             align="right",
         )
 
-        print(book["title"], book["author"], book["size"])
+        print(book.title, book.author, book.size)
 
         def open_book(book_id, widget=None):
             navigate("reader", data=book_id)
 
         for widget in (book_frame, title, finished, author, size_text):
-            widget.when_clicked = lambda book_id=book.doc_id: open_book(book_id)
+            widget.when_clicked = lambda book_id=book.id: open_book(book_id)

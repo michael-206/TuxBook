@@ -29,6 +29,7 @@ MouseInfo==0.1.3
 numpy==2.5.3
 openai==3.22.1
 packaging==26.3
+peewee==4.5.3
 pillow
 psutil==7.2.2
 py-spy==0.4.4

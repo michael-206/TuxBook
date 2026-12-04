@@ -19,7 +19,7 @@ def build(parent, **kwargs):
         {'last_opened': str(datetime.datetime.now())},
         doc_ids=[book_id]
     )
-
+    
     book = EpubBook('books/'+books.get(doc_id=book_id)['filename'])
 
     print("TITLE:", book.title)
