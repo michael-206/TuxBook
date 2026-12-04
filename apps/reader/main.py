@@ -1,6 +1,6 @@
 from guizero import Box, Text
 from peewee import *
-from ...database import Book, Chapter, db
+from database import Book, Chapter, db
 
 
 def build(parent, **kwargs):
@@ -9,7 +9,7 @@ def build(parent, **kwargs):
     books = Book.select()
 
     for book in books:
-        book_frame = Box(parent, width="fill", border=True, align="top", height=200)
+        book_frame = Box(parent, width="fill", border=True, align="top", height=160)
 
         title = Text(
             book_frame,
