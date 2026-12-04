@@ -13,9 +13,13 @@ load_dotenv()
 API_KEY = os.getenv("OPENAI_API_KEY")
 
 
-def ask_chatgpt(prompt, a):
+def ask_chatgpt(q, a):
     from openai import OpenAI
+
+    prompt = q.value
+    q.value = ""
     a.value += "You: " + prompt
+
     a.tk.update_idletasks()   # force a redraw before the slow API call
     with OpenAI() as client:
         response = client.responses.create(
@@ -35,7 +39,7 @@ def build(parent, **kwargs):
 
     answer = Text(box, grid=[0,1,2,1], text="", size=32)  # removed align + width
 
-    submit = PushButton(box, width='fill', height=1, text="Submit", command=lambda: ask_chatgpt(question.value, answer), grid=[1,0])
+    submit = PushButton(box, width='fill', height=1, text="Submit", command=lambda: ask_chatgpt(question, answer), grid=[1,0])
 
     submit.text_size = 32
     submit.bg = (200,200,200)
