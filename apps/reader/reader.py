@@ -1,8 +1,14 @@
-
+from tkinter import Scrollbar
 from guizero import TextBox, Box, PushButton
 from database import Book, Chapter, db
 import datetime
 from epub_utils import EpubBook
+
+def find_scrollbar(textbox):
+    # guizero wraps multiline textboxes in a frame, scrollbar lives in there
+    for child in textbox.tk.master.winfo_children():
+        if isinstance(child, Scrollbar):
+            return child
 
 def build(parent, **kwargs):
     navigate = kwargs['navigate']
@@ -34,12 +40,20 @@ def build(parent, **kwargs):
         box.value = file.chapters[new_ch]["text"]
         box.tk.config(state="disabled")
 
-    prev_button = PushButton(app, text="Previous", height=3, width='fill', grid=[0,1], command=change_chapter, args=[-1])
-    exit_button = PushButton(app, text="Exit", height=3, width='fill', grid=[1,1], command=navigate, args=['main'])
-    next_button = PushButton(app, text="Next", height=3, width='fill', grid=[2,1], command=change_chapter, args=[1])
+    prev_button = PushButton(app, text="Prev", height=1, width='fill', grid=[0,1], command=change_chapter, args=[-1], padx=30, pady=20)
+    exit_button = PushButton(app, text="Exit", height=1, width='fill', grid=[1,1], command=navigate, args=['main'], padx=30, pady=20)
+    next_button = PushButton(app, text="Next", height=1, width='fill', grid=[2,1], command=change_chapter, args=[1], padx=30, pady=20)
+
+    prev_button.text_size = 32
+    exit_button.text_size = 32
+    next_button.text_size = 32
 
     app.tk.grid_rowconfigure(0, weight=1)
     app.tk.grid_rowconfigure(1, weight=0)
+
+    sb = find_scrollbar(box)
+    if sb:
+        sb.config(width=36)
 
     for col in range(3):
         app.tk.grid_columnconfigure(col, weight=1)
