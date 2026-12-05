@@ -2,3 +2,4 @@ venv
 books
 __pycache__
 .env
+.db
