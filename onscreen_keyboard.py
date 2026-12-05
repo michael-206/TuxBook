@@ -71,8 +71,12 @@ class OnScreenKeyboard:
 
     def _on_focus(self, event):
         try:
-            if event.widget.winfo_class() in TEXT_WIDGETS:
-                self.target = event.widget
+            w = event.widget
+            if w.winfo_class() in TEXT_WIDGETS:
+                if str(w.cget("state")) == "disabled":
+                    self.hide()
+                    return  # read-only = no keyboard, we ghosting
+                self.target = w
                 self.show()
         except (tk.TclError, AttributeError):
             pass

@@ -28,6 +28,16 @@ class Chapter(BaseModel):
             (("book", "chapter_num"), True),
         )
 
+class History(BaseModel):
+    book = ForeignKeyField(Book, backref="history", on_delete="CASCADE")
+    start_time = DateTimeField()
+    end_time = DateTimeField()
+    minutes = IntegerField()
+
+    class Meta:
+        indexes = (
+            (("book", "start_time"), False),
+        )
 
 db.connect()
-db.create_tables([Book, Chapter])
+db.create_tables([Book, Chapter, History])

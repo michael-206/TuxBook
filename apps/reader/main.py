@@ -9,7 +9,7 @@ def build(parent, **kwargs):
     books = Book.select()
 
     for book in books:
-        book_frame = Box(parent, width="fill", border=True, align="top", height=160)
+        book_frame = Box(parent, width="fill", border=True, align="top", height=160, layout='grid')
 
         title = Text(
             book_frame,
@@ -17,6 +17,7 @@ def build(parent, **kwargs):
             size=48,
             align="left",
             width="fill",
+            grid=[0,0]
         )
 
         finished = Text(
@@ -24,6 +25,7 @@ def build(parent, **kwargs):
             text="Finished" if book.finished else "Unfinished",
             size=24,
             align="right",
+            grid=[1,0]
         )
 
         author = Text(
@@ -32,6 +34,7 @@ def build(parent, **kwargs):
             size=32,
             align="left",
             width="fill",
+            grid=[0,1]
         )
 
         size_text = Text(
@@ -39,12 +42,19 @@ def build(parent, **kwargs):
             text=f'{book.size} MB',
             size=24,
             align="right",
+            grid=[1,1]
         )
+
+        book_frame.tk.columnconfigure(0, weight=1)
+        book_frame.tk.columnconfigure(1, weight=0)
 
         print(book.title, book.author, book.size)
 
-        def open_book(book_id, widget=None):
-            navigate("reader", data=book_id)
+        def make_open_handler(book_id):
+            def handler():
+                navigate("reader", data=book_id)
+                print('opening book with id:', book_id)
+            return handler
 
         for widget in (book_frame, title, finished, author, size_text):
-            widget.when_clicked = lambda book_id=book.id: open_book(book_id)
+            widget.when_clicked = make_open_handler(book.id)

@@ -1,43 +1,48 @@
 
-from guizero import Text, TextBox
-from tinydb import TinyDB, Query
+from guizero import TextBox, Box, PushButton
+from database import Book, Chapter, db
 import datetime
 from epub_utils import EpubBook
-
-Book = Query()
-
-db = TinyDB("db.json")
-
-books = db.table("Books")
-history = db.table("Reading History")
 
 def build(parent, **kwargs):
     navigate = kwargs['navigate']
     book_id = kwargs['data']
 
-    books.update(
-        {'last_opened': str(datetime.datetime.now())},
-        doc_ids=[book_id]
-    )
+    book = Book.get(Book.id == book_id)
     
-    book = EpubBook('books/'+books.get(doc_id=book_id)['filename'])
+    file = EpubBook('books/'+book.file_name)
 
     print("TITLE:", book.title)
-    print("CHAPTERS:", book.chapter_count)
 
-    if book.chapter_count:
-        print("CHAPTER TITLE:", book.chapters[0]["title"])
-        print("TEXT:", repr(book.chapters[0]["text"][:500]))
+    for chapter in book.chapters:
+        print(f'Chapter {chapter.id}: {chapter.title}')
 
-    Text(parent, text=book.title, size=18)
-    TextBox(
-        parent,
-        text=book.chapters[50]["text"],
-        width=55,
-        height=28,
-        multiline=True,
-        scrollbar=True,
-        enabled=False,
-    )
+    app = Box(parent, width='fill', height='fill', layout='grid')
 
-    history.insert({"book_doc_id":book_id, "start":str(datetime.datetime.now()), "end":None})
+    box = TextBox(app, text=file.chapters[int(book.current_ch)]["text"], multiline=True, scrollbar=True, width="fill", height=10, grid=[0,0,3,1])
+    box.tk.config(wrap="word", state="disabled")
+    box.text_size = 32
+
+    def change_chapter(direction):
+        new_ch = int(book.current_ch) + direction
+        if not (0 <= new_ch < len(file.chapters)):   # don't go out of bounds
+            return
+        book.current_ch = new_ch
+        book.save()                                   # persist your progress (peewee)
+
+        box.tk.config(state="normal")
+        box.value = file.chapters[new_ch]["text"]
+        box.tk.config(state="disabled")
+
+    prev_button = PushButton(app, text="Previous", height=3, width='fill', grid=[0,1], command=change_chapter, args=[-1])
+    exit_button = PushButton(app, text="Exit", height=3, width='fill', grid=[1,1], command=navigate, args=['main'])
+    next_button = PushButton(app, text="Next", height=3, width='fill', grid=[2,1], command=change_chapter, args=[1])
+
+    app.tk.grid_rowconfigure(0, weight=1)
+    app.tk.grid_rowconfigure(1, weight=0)
+
+    for col in range(3):
+        app.tk.grid_columnconfigure(col, weight=1)
+
+    # make the textbox actually stick to all four edges of its cell
+    box.tk.grid_configure(sticky="nsew")
