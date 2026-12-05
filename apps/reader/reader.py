@@ -16,11 +16,11 @@ def render_html(text_widget, html):
     text_widget.delete("1.0", "end")
 
     # define styles once
-    text_widget.tag_configure("h1", font=("Georgia", 40, "bold"), spacing3=20)
-    text_widget.tag_configure("h2", font=("Georgia", 34, "bold"), spacing3=14)
-    text_widget.tag_configure("p",  font=("Georgia", 28), spacing3=14, lmargin1=0)
-    text_widget.tag_configure("b",  font=("Georgia", 28, "bold"))
-    text_widget.tag_configure("i",  font=("Georgia", 28, "italic"))
+    text_widget.tag_configure("h1", font=("Georgia", 48, "bold"), spacing3=20)
+    text_widget.tag_configure("h2", font=("Georgia", 36, "bold"), spacing3=14)
+    text_widget.tag_configure("p",  font=("Georgia", 32), spacing3=14, lmargin1=0)
+    text_widget.tag_configure("b",  font=("Georgia", 32, "bold"))
+    text_widget.tag_configure("i",  font=("Georgia", 32, "italic"))
 
     def walk(node, tags=()):
         if isinstance(node, str):
@@ -64,6 +64,7 @@ def build(parent, **kwargs):
     box = TextBox(app, multiline=True, scrollbar=True, width="fill", height=10, grid=[0,0,3,1])
     box.tk.config(wrap="word", state="disabled")
     #box.text_size = 32
+
     render_html(box.tk, chapter.html)
 
     def change_page(direction):
@@ -113,3 +114,5 @@ def build(parent, **kwargs):
 
     # make the textbox actually stick to all four edges of its cell
     box.tk.grid_configure(sticky="nsew")
+    box.tk.grid_configure(padx=8, pady=4)
+    box.tk.config(borderwidth=0, highlightthickness=0)
