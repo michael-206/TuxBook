@@ -59,5 +59,6 @@ def build(parent, **kwargs):
             width='fill',
             text=option,
             command=lambda opt=option: load_setting_screen(opt, options, kwargs),  # opt=option freezes the value
+            pady = 20
         )
         i.text_size = 32
