@@ -131,7 +131,4 @@ def build(parent, **kwargs):
             navigate('main')            # middle third: exit
         return "break"                  # stop Tk's default click handling
 
-    box.bind("<Button-1>", on_tap)
-    # block text selection and drag-selecting
-    for seq in ("<B1-Motion>", "<Double-Button-1>", "<Triple-Button-1>"):
-        box.bind(seq, lambda e: "break")
+    box.when_clicked = on_tap
