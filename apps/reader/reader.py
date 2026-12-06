@@ -51,13 +51,12 @@ def build(app, **kwargs):
 
     book = Book.get(Book.id == book_id)
 
-
     print("TITLE:", book.title)
 
     for chapter in book.chapters:
         print(f'Chapter {chapter.id}: {chapter.title}')
 
-    chapter = Chapter.get(Chapter.chapter_num == book.current_ch)
+    chapter = Chapter.get((Chapter.book == book) & (Chapter.chapter_num == book.current_ch))
 
     box = TextBox(app, multiline=True, scrollbar=True, width="fill", height='fill')
     box.tk.config(wrap="word", state="disabled")

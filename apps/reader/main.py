@@ -57,4 +57,5 @@ def build(parent, **kwargs):
             return handler
 
         for widget in (book_frame, title, finished, author, size_text):
+            print(book.id)
             widget.when_clicked = make_open_handler(book.id)
