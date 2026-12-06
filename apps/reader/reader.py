@@ -99,25 +99,14 @@ def build(app, **kwargs):
             book.save()
             box.tk.yview_moveto(max(0.0, min(new_top, 1.0)))
 
-        
-    '''
-    prev_button = PushButton(app, text="Prev", height=1, width='fill', grid=[0,1], command=change_page, args=[-1], padx=30, pady=20)
-    exit_button = PushButton(app, text="Exit", height=1, width='fill', grid=[1,1], command=navigate, args=['main'], padx=30, pady=20)
-    next_button = PushButton(app, text="Next", height=1, width='fill', grid=[2,1], command=change_page, args=[1], padx=30, pady=20)
-
-    prev_button.text_size = 32
-    exit_button.text_size = 32
-    next_button.text_size = 32
-    '''
-    #app.tk.grid_rowconfigure(0, weight=1)
-    #app.tk.grid_rowconfigure(1, weight=0)
-
     sb = find_scrollbar(box)
     if sb:
         sb.config(width=0)
 
     # make the textbox actually stick to all four edges of its cell
     box.tk.config(borderwidth=0, highlightthickness=0)
+
+    box.tk.pack_configure(padx=10, pady=10)
 
     def on_tap(event):
         w = box.tk.winfo_width()
@@ -129,4 +118,9 @@ def build(app, **kwargs):
             navigate('main')            # middle third: exit
         return "break"                  # stop Tk's default click handling
 
-    box.when_clicked = on_tap
+    for seq in ("<B1-Motion>", "<Double-Button-1>", "<Triple-Button-1>",
+                "<Shift-Button-1>", "<Control-Button-1>"):
+        box.tk.bind(seq, lambda e: "break")
+
+    box.tk.bind("<ButtonRelease-1>", on_tap)
+    box.tk.bind("<Button-1>", lambda e: "break")
