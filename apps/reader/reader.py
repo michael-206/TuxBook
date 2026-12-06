@@ -74,7 +74,7 @@ def build(app, **kwargs):
         at_start = top <= 0.001
         at_end = bottom >= 0.999
 
-        scroll_by = 0.9
+        scroll_by = 0.95
 
         # only change chapter when paging past the edge in that direction
         if (direction > 0 and at_end) or (direction < 0 and at_start):
@@ -112,8 +112,6 @@ def build(app, **kwargs):
         sb.config(width=0)
 
     # make the textbox actually stick to all four edges of its cell
-    box.tk.grid_configure(sticky="nsew")
-    box.tk.grid_configure(padx=8, pady=4)
     box.tk.config(borderwidth=0, highlightthickness=0)
 
     def on_tap(event):
