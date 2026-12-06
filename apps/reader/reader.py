@@ -85,7 +85,7 @@ def build(app, **kwargs):
             book.ch_progress = 0.0 if direction > 0 else 1.0 
             book.save()
 
-            chapter = Chapter.get(Chapter.chapter_num == book.current_ch)
+            chapter = Chapter.get((Chapter.book == book) & (Chapter.chapter_num == book.current_ch))
 
             box.tk.config(state="normal")
             render_html(box.tk, chapter.html)
