@@ -96,6 +96,7 @@ def build(app, **kwargs):
         else:
             new_top = ((bottom - top) * scroll_by * direction) + top
             book.ch_progress = max(0.0, min(new_top, 1.0))
+            book.save()
             box.tk.yview_moveto(max(0.0, min(new_top, 1.0)))
 
         
