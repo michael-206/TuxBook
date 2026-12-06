@@ -64,6 +64,7 @@ def build(app, **kwargs):
     #box.text_size = 32
 
     render_html(box.tk, chapter.html)
+    box.tk.yview_moveto(max(0.0, min(book.ch_progress, 1.0)))
 
     def callback(event_data):
         
@@ -74,7 +75,7 @@ def build(app, **kwargs):
         at_start = top <= 0.001
         at_end = bottom >= 0.999
 
-        scroll_by = 0.95
+        scroll_by = 0.93
 
         # only change chapter when paging past the edge in that direction
         if (direction > 0 and at_end) or (direction < 0 and at_start):
@@ -82,6 +83,7 @@ def build(app, **kwargs):
             if not (0 <= new_ch < len(book.chapters)):
                 return
             book.current_ch = new_ch
+            book.ch_progress = 0.0 if direction > 0 else 1.0 
             book.save()
 
             chapter = Chapter.get(Chapter.chapter_num == book.current_ch)
@@ -89,12 +91,14 @@ def build(app, **kwargs):
             box.tk.config(state="normal")
             render_html(box.tk, chapter.html)
             box.tk.config(state="disabled")
-
             box.tk.update_idletasks()                         # let Tk lay out the new text first
             box.tk.yview_moveto(0.0 if direction > 0 else 1.0)  # Next: start of chapter, Prev: last page
         else:
             new_top = ((bottom - top) * scroll_by * direction) + top
+            book.ch_progress = max(0.0, min(new_top, 1.0))
             box.tk.yview_moveto(max(0.0, min(new_top, 1.0)))
+
+        
     '''
     prev_button = PushButton(app, text="Prev", height=1, width='fill', grid=[0,1], command=change_page, args=[-1], padx=30, pady=20)
     exit_button = PushButton(app, text="Exit", height=1, width='fill', grid=[1,1], command=navigate, args=['main'], padx=30, pady=20)
