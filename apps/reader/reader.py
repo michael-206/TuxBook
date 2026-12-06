@@ -95,10 +95,11 @@ def build(app, **kwargs):
             box.tk.yview_moveto(0.0 if direction > 0 else 1.0)  # Next: start of chapter, Prev: last page
         else:
             '''new_top = ((bottom - top) * scroll_by * direction) + top
-            book.ch_progress = max(0.0, min(new_top, 1.0))
-            book.save()
             box.tk.yview_moveto(max(0.0, min(new_top, 1.0)))'''
             box.tk.yview_scroll(1, 'pages')
+            top, bottom = box.tk.yview()
+            book.ch_progress = max(0.0, min(top, 1.0))
+            book.save()
 
     sb = find_scrollbar(box)
     if sb:
