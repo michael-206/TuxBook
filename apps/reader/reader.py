@@ -67,6 +67,10 @@ def build(parent, **kwargs):
 
     render_html(box.tk, chapter.html)
 
+    def callback(event_data):
+        
+        print(event_data.x)
+
     def change_page(direction):
         top, bottom = box.tk.yview()
         at_start = top <= 0.001
@@ -93,7 +97,7 @@ def build(parent, **kwargs):
         else:
             new_top = ((bottom - top) * scroll_by * direction) + top
             box.tk.yview_moveto(max(0.0, min(new_top, 1.0)))
-
+    '''
     prev_button = PushButton(app, text="Prev", height=1, width='fill', grid=[0,1], command=change_page, args=[-1], padx=30, pady=20)
     exit_button = PushButton(app, text="Exit", height=1, width='fill', grid=[1,1], command=navigate, args=['main'], padx=30, pady=20)
     next_button = PushButton(app, text="Next", height=1, width='fill', grid=[2,1], command=change_page, args=[1], padx=30, pady=20)
@@ -101,9 +105,9 @@ def build(parent, **kwargs):
     prev_button.text_size = 32
     exit_button.text_size = 32
     next_button.text_size = 32
-
-    app.tk.grid_rowconfigure(0, weight=1)
-    app.tk.grid_rowconfigure(1, weight=0)
+    '''
+    #app.tk.grid_rowconfigure(0, weight=1)
+    #app.tk.grid_rowconfigure(1, weight=0)
 
     sb = find_scrollbar(box)
     if sb:
@@ -116,3 +120,18 @@ def build(parent, **kwargs):
     box.tk.grid_configure(sticky="nsew")
     box.tk.grid_configure(padx=8, pady=4)
     box.tk.config(borderwidth=0, highlightthickness=0)
+
+    def on_tap(event):
+        w = box.winfo_width()
+        if event.x < w / 3:
+            change_page(-1)             # left third: previous page
+        elif event.x > w * 2 / 3:
+            change_page(1)              # right third: next page
+        else:
+            navigate('main')            # middle third: exit
+        return "break"                  # stop Tk's default click handling
+
+    box.bind("<Button-1>", on_tap)
+    # block text selection and drag-selecting
+    for seq in ("<B1-Motion>", "<Double-Button-1>", "<Triple-Button-1>"):
+        box.bind(seq, lambda e: "break")
