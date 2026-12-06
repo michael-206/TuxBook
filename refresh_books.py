@@ -25,9 +25,9 @@ existing = {b.file_name for b in Book.select()}
 for count, filename in enumerate(books_list):
     if filename in existing:
         continue
-
+    print(filename)
     epub_book = epub.read_epub("books/" + filename)
-
+    
     title = epub_book.get_metadata("DC", "title")[0][0]
     creator = epub_book.get_metadata("DC", "creator")[0][0]
     size = round(os.path.getsize("books/" + filename) / (1024 * 1024), 1)
