@@ -45,7 +45,7 @@ def render_html(text_widget, html):
     text_widget.config(state="disabled")
     text_widget.yview_moveto(0)
 
-def build(parent, **kwargs):
+def build(app, **kwargs):
     navigate = kwargs['navigate']
     book_id = kwargs['data']
 
@@ -57,11 +57,9 @@ def build(parent, **kwargs):
     for chapter in book.chapters:
         print(f'Chapter {chapter.id}: {chapter.title}')
 
-    app = Box(parent, width='fill', height='fill', layout='grid')
-
     chapter = Chapter.get(Chapter.chapter_num == book.current_ch)
 
-    box = TextBox(app, multiline=True, scrollbar=True, width="fill", height=10, grid=[0,0,3,1])
+    box = TextBox(app, multiline=True, scrollbar=True, width="fill", height='fill')
     box.tk.config(wrap="word", state="disabled")
     #box.text_size = 32
 
@@ -113,16 +111,13 @@ def build(parent, **kwargs):
     if sb:
         sb.config(width=0)
 
-    for col in range(3):
-        app.tk.grid_columnconfigure(col, weight=1)
-
     # make the textbox actually stick to all four edges of its cell
     box.tk.grid_configure(sticky="nsew")
     box.tk.grid_configure(padx=8, pady=4)
     box.tk.config(borderwidth=0, highlightthickness=0)
 
     def on_tap(event):
-        w = box.winfo_width()
+        w = box.tk.winfo_width()
         if event.x < w / 3:
             change_page(-1)             # left third: previous page
         elif event.x > w * 2 / 3:
