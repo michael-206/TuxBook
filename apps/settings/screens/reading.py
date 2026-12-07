@@ -63,13 +63,13 @@ def build_read_settings(parent, kwargs):
 
         # size setting
         Text(box, text="Text Size:", size=32, grid=[0, 0])
-        size_box = TextBox(box, width='fill', grid=[0, 1])
+        size_box = TextBox(box, width=10, grid=[0, 1])
         size_box.value = size
         size_box.update_command(make_handler(section, "size", size_box))
 
         # font setting
         Text(box, text="Font:", size=32, grid=[1, 0])
-        font_combo = Combo(box, options=FONTS, selected=font, width='fill', grid=[1, 1])
+        font_combo = Combo(box, options=FONTS, selected=font, width='fill', height='fill', grid=[1, 1])
         font_combo.update_command(make_handler(section, "font", font_combo))
 
         box.text_size = 32

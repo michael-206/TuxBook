@@ -51,7 +51,7 @@ ACTIVE_MAX_Y = 3700
 
 # Screen-coordinate offsets
 OFFSET_X = 0
-OFFSET_Y = 30
+OFFSET_Y = 50
 
 # Logging
 DEBUG = True
