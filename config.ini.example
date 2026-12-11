@@ -12,6 +12,9 @@ font = Courier
 size = 36
 
 [Reading.P]
-size = 99
+size = 32
 font = Courier
+
+[Sync]
+token = 
 
