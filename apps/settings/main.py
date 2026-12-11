@@ -1,6 +1,6 @@
 import configparser
 from pathlib import Path
-from .screens import about, bt, dev, pinned_apps, wifi, reading
+from .screens import about, sync, dev, pinned_apps, wifi, reading
 from guizero import Box
 from icon_button import IconButton
 
@@ -17,11 +17,11 @@ def select_pinned_app(number, app_name, update_pinned_apps):
 
     update_pinned_apps()
 
-settings_options = ["Wifi", "Bluetooth", "Reading", "Pinned Apps", "About", "Developer"]  # list = stable order
+settings_options = ["Wifi", "Sync", "Reading", "Pinned Apps", "About", "Developer"]  # list = stable order
 
 SCREENS = {
     "Wifi": wifi.build_wifi,
-    "Bluetooth": bt.build_bt,
+    "Sync": sync.build_sync,
     "Reading": reading.build_read_settings,
     "Pinned Apps": pinned_apps.build_pinned_apps,
     "About": about.build_about,
@@ -45,8 +45,8 @@ def build(parent, **kwargs):
     options = Box(parent, height='fill', align='right', width='fill')
     if data == 'wifi':
         wifi.build_wifi(options, kwargs)
-    elif data == 'bt':
-        bt.build_bt(option, kwargs)
+    elif data == 'sync':
+        sync.build_sync(option, kwargs)
     elif data == 'pinned_apps':
         pinned_apps.build_pinned_apps(option, kwargs)
     elif data == 'dev':
