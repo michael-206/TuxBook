@@ -62,7 +62,7 @@ header = Box(root, align="top", width="fill", height=80)
 header_text = Text(header, align="left", text="00:00", size=48)
 
 search_icon = PushButton(header, align="right", image='apps/search/search.png', command=lambda: load_app('search'))
-sync_icon = PushButton(header, align="right", image='apps/sync/sync.png', command=lambda: load_app('sync'))
+sync_icon = PushButton(header, align="right", image='sync.png', command=lambda: load_app('settings', data='sync'))
 wifi_icon = PushButton(header, align="right", image='images/wi-fi.png', command=lambda: load_app('settings', data='wifi'))
 bell_icon = PushButton(header, align="right", image='images/bell.png')
 keyboard_icon = PushButton(header, align="right", image='images/keyboard.png', height=64, width=86, command=lambda: keyboard.toggle())
